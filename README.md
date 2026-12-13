@@ -11,7 +11,6 @@ Unlike TikTok's official application, Warda aims to use its own recommendation a
 Warda is designed to work without requiring a TikTok account. Connecting a TikTok account, where supported, will be optional.
 
 > Warda is an independent project and is not affiliated with, endorsed by or officially associated with TikTok or ByteDance.
-> (pretty much f them tbh)
 
 ## Architecture and Functioning
 
@@ -32,7 +31,7 @@ The interface is designed to remain independent from the underlying recommendati
 
 ### 2. The Algorithm
 
-One of Warda's main objectives is to implement an independent recommendation algorithm that doesn't depend on TikTok's bullshit.
+One of Warda's main objectives is to implement an independent recommendation algorithm.
 
 Warda aims to analyze available content and user interactions locally to generate personalized recommendations.
 
@@ -48,7 +47,7 @@ Depending on the available information, the algorithm may analyze:
 
 The algorithm will use this information to build a local interest profile and rank content according to the user's preferences.
 
-The goal is to have more control over recommendations, encourage content discovery and being able to enjoy videos without giving your info to Israel and China.
+The goal is to have more control over recommendations and encourage content discovery.
 
 ### 3. Content Providers & Integrations
 
@@ -63,11 +62,12 @@ Potential integrations include:
 - Other compatible content sources in the future.
 
 All APIs used are:
-- i am not really sure tbhww
+- Embed Player
+- oEmbed
 
 Warda aims to support users without a TikTok account, although some integrations and features may require TikTok authorization.
 
-**Important:** Available functionality depends on the APIs and services that TikTok officially exposes and permits third-party applications to use. Warda does not assume unrestricted access to TikTok's internal recommendation system or private endpoints. Age-restricted videos aren't possible to see because of TikTok's API restrictions.
+**Important:** Available functionality depends on the APIs and services that TikTok officially exposes and permits third-party applications to use. Warda does not assume unrestricted access to TikTok's internal recommendation system or private endpoints.
 
 ### 4. Version Checker
 
