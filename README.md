@@ -62,6 +62,9 @@ Potential integrations include:
 - TikTok data exports and portability tools.
 - Other compatible content sources in the future.
 
+All APIs used are:
+- i am not really sure tbhww
+
 Warda aims to support users without a TikTok account, although some integrations and features may require TikTok authorization.
 
 **Important:** Available functionality depends on the APIs and services that TikTok officially exposes and permits third-party applications to use. Warda does not assume unrestricted access to TikTok's internal recommendation system or private endpoints. Age-restricted videos aren't possible to see because of TikTok's API restrictions.
@@ -89,50 +92,161 @@ Optional online services and synchronization features may be introduced in the f
 
 ## Roadmap
 
-Development will be divided into milestones. Features and their implementation status will be updated as the project progresses.
+Warda's development is divided into milestones. Each milestone focuses on a specific part of the application and builds upon the previous ones.
+
+The roadmap may change as development progresses and as the availability and limitations of external APIs become clearer.
+
+### Milestone 0 – Research and feasibility
+
+**Goal:** Validate the technical feasibility of Warda before committing to the full implementation.
+
+- [ ] Investigate TikTok's official APIs and developer requirements.
+- [ ] Review the terms and restrictions applicable to Warda's intended functionality.
+- [ ] Investigate TikTok Data Portability API eligibility and approval requirements.
+- [ ] Test TikTok oEmbed with publicly accessible video URLs.
+- [ ] Test the official TikTok Embed Player.
+- [ ] Verify whether video playback works without a TikTok account.
+- [ ] Investigate available metadata and playback event information.
+- [ ] Document API limitations, quotas and authorization requirements.
+- [ ] Identify which features can work without TikTok authorization.
+- [ ] Define the initial technical architecture and dependencies.
+
+**Completion criteria:** A working proof of concept demonstrating which TikTok-related features can realistically be implemented and under what conditions.
 
 ### Milestone 1 – Application foundation
-- [ ] Establish the application architecture.
-- [ ] Implement the main interface.
-- [ ] Create the local database.
+
+**Goal:** Establish a stable and modular application architecture.
+
+- [ ] Set up the Kotlin and Jetpack Compose project.
+- [ ] Establish the application architecture and module structure.
+- [ ] Implement the main application interface.
 - [ ] Implement basic navigation.
+- [ ] Set up dependency injection and application configuration.
+- [ ] Create the local database using Room and SQLite.
+- [ ] Define the main data models and database relationships.
 - [ ] Establish the content provider interface.
+- [ ] Separate the user interface, content providers and recommendation engine.
+- [ ] Set up basic logging and error handling.
+- [ ] Configure the GitHub repository and basic CI workflows.
 
-### Milestone 2 – TikTok integration
-- [ ] Investigate and test available official APIs.
-- [ ] Implement public video URL handling.
-- [ ] Test the official Embed Player.
-- [ ] Investigate TikTok Data Portability.
-- [ ] Implement available metadata extraction.
-- [ ] Test functionality without a TikTok account.
+**Completion criteria:** The application launches, navigation works, local data can be stored and retrieved, and the main components can communicate through defined interfaces.
 
-### Milestone 3 – Recommendation algorithm
-- [ ] Implement basic keyword analysis.
+### Milestone 2 – Guest mode and basic content playback
+
+**Goal:** Make Warda usable without requiring a TikTok account or a Warda account.
+
+- [ ] Implement guest mode.
+- [ ] Create a local guest profile.
+- [ ] Implement public TikTok URL handling.
+- [ ] Add support for sharing TikTok URLs with Warda.
+- [ ] Implement TikTok oEmbed integration where supported.
+- [ ] Integrate the official TikTok Embed Player.
+- [ ] Implement basic video playback controls.
+- [ ] Capture available playback events.
+- [ ] Handle unavailable, deleted, private and restricted videos.
+- [ ] Test playback on different Android devices.
+- [ ] Test all guest functionality without a TikTok login.
+
+**Completion criteria:** A guest can launch Warda, submit or share a supported public TikTok URL and watch the video without registering for either service.
+
+### Milestone 3 – Content ingestion and metadata processing
+
+**Goal:** Establish a reliable system for collecting, processing and storing available content information.
+
+- [ ] Implement the content provider system.
+- [ ] Define a standardized video metadata model.
+- [ ] Extract available video descriptions and captions.
+- [ ] Extract hashtags and other available metadata.
+- [ ] Store creator information where available and permitted.
+- [ ] Store video identifiers and source information.
+- [ ] Implement metadata normalization and validation.
+- [ ] Implement local content indexing.
+- [ ] Investigate and implement authorized TikTok Data Portability imports, subject to approval.
+- [ ] Handle missing, duplicated and outdated metadata.
+- [ ] Implement synchronization and update handling where supported.
+- [ ] Establish appropriate API rate-limit and error handling.
+
+**Completion criteria:** Warda can collect, normalize, index and retrieve video information from its supported content sources.
+
+### Milestone 4 – Core recommendation algorithm
+
+**Goal:** Implement the first functional version of Warda's independent recommendation system.
+
+- [ ] Implement basic keyword extraction and analysis.
 - [ ] Implement hashtag analysis.
-- [ ] Implement local interest profiles.
+- [ ] Create local user interest profiles.
 - [ ] Implement viewing behavior tracking.
-- [ ] Create the first recommendation and ranking system.
-- [ ] Add basic content discovery.
+- [ ] Track viewing duration and completion rate.
+- [ ] Track likes, saves, skips and other feedback.
+- [ ] Implement positive and negative preference weighting.
+- [ ] Build the first content relevance scoring system.
+- [ ] Implement the initial recommendation ranking system.
+- [ ] Add basic content discovery from available sources.
+- [ ] Implement basic recommendation diversity.
+- [ ] Test and evaluate recommendations using synthetic and collected datasets.
 
-### Milestone 4 – Advanced content analysis
+**Completion criteria:** Warda can build a local interest profile and generate a personalized, independently ranked feed using available content and user interactions.
+
+### Milestone 5 – Advanced content analysis and personalization
+
+**Goal:** Improve the recommendation system through more sophisticated content analysis.
+
+- [ ] Investigate and implement local text embeddings.
 - [ ] Implement semantic text analysis.
 - [ ] Investigate local machine learning models.
-- [ ] Implement topic and niche detection.
-- [ ] Investigate audio and visual analysis.
-- [ ] Improve recommendation diversity.
+- [ ] Implement topic extraction and classification.
+- [ ] Implement semantic topic clustering.
+- [ ] Implement niche detection and topic rarity estimation.
+- [ ] Investigate audio transcription and sound analysis.
+- [ ] Investigate OCR and visual content analysis.
+- [ ] Implement comment analysis where data is legitimately available.
+- [ ] Improve creator and content affinity analysis.
+- [ ] Implement novelty and exploration mechanisms.
+- [ ] Improve recommendation diversity and reduce repetitive recommendations.
+- [ ] Optimize local processing and memory consumption.
 
-### Milestone 5 – Privacy and user experience
-- [ ] Implement guest mode.
-- [ ] Add recommendation controls.
-- [ ] Add interest profile management.
-- [ ] Implement optional account and synchronization infrastructure.
-- [ ] Improve application performance.
+**Completion criteria:** The recommendation system can understand more than simple keywords, identify related and niche interests, and provide more varied and relevant recommendations.
 
-### Milestone 6 – Expansion
-- [ ] Improve compatibility across Android devices.
-- [ ] Investigate a Linux desktop version.
-- [ ] Improve documentation.
-- [ ] Prepare public releases.
+### Milestone 6 – Privacy, account system and user controls
+
+**Goal:** Give users control over their data, interests and recommendation behavior.
+
+- [ ] Implement interest profile visualization.
+- [ ] Allow users to inspect their inferred interests.
+- [ ] Allow users to modify and remove interests.
+- [ ] Implement creator and topic filtering.
+- [ ] Implement recommendation controls and personalization settings.
+- [ ] Add options to reset or delete local user data.
+- [ ] Review local data storage and security.
+- [ ] Implement optional Warda accounts.
+- [ ] Investigate and integrate Supabase Auth.
+- [ ] Implement optional cloud synchronization.
+- [ ] Synchronize preferences and saved content across devices.
+- [ ] Ensure guest functionality remains available without registration.
+- [ ] Ensure the recommendation algorithm continues working independently of cloud services.
+
+**Completion criteria:** Users can manage their recommendation profile and choose whether to use Warda's optional online account and synchronization features.
+
+### Milestone 7 – Optimization, release and platform expansion
+
+**Goal:** Prepare Warda for public distribution and additional platforms.
+
+- [ ] Improve application performance and memory efficiency.
+- [ ] Optimize battery and network consumption.
+- [ ] Improve compatibility across Android devices and screen sizes.
+- [ ] Improve accessibility and user experience.
+- [ ] Implement application version checking.
+- [ ] Establish the release and update distribution process.
+- [ ] Configure automated builds and tests through GitHub Actions.
+- [ ] Prepare signed Android releases.
+- [ ] Improve project documentation.
+- [ ] Prepare contribution guidelines.
+- [ ] Investigate a Linux desktop version using shared application logic.
+- [ ] Implement and test the Linux desktop interface.
+- [ ] Investigate Linux video playback compatibility.
+- [ ] Prepare Linux distribution packages.
+
+**Completion criteria:** Warda has a stable public Android release, documented installation and build instructions, and an established foundation for Linux development.
 
 ## Building Warda
 
