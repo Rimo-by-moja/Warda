@@ -163,3 +163,7 @@ Development will be divided into milestones. Features and their implementation s
 
    ```bash
    ./gradlew
+
+##LICENSE
+
+GNU AFFERO GENERAL PUBLIC LICENSE V3
