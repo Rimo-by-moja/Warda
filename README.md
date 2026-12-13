@@ -278,6 +278,6 @@ The roadmap may change as development progresses and as the availability and lim
    ```bash
    ./gradlew
 
-##LICENSE
+## LICENSE
 
 GNU AFFERO GENERAL PUBLIC LICENSE V3
