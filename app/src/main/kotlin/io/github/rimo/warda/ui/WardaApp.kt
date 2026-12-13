@@ -44,6 +44,13 @@ fun WardaApp(openLinkViewModel: OpenLinkViewModel) {
         navController.navigate("player/$videoId") { popUpTo(HOME) }
     }
 
+    // Progress and errors are shown on Home, so a link shared from outside must bring it forward.
+    LaunchedEffect(openState.loading, openState.error) {
+        if (openState.loading || openState.error != null) {
+            navController.popBackStack(HOME, inclusive = false)
+        }
+    }
+
     LaunchedEffect(openState.videoToShow) {
         openState.videoToShow?.let {
             show(it)
