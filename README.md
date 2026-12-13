@@ -276,7 +276,10 @@ The roadmap may change as development progresses and as the availability and lim
 4. Build the debug version:
 
    ```bash
-   ./gradlew
+   ./gradlew assembleDebug
+   ```
+
+   The APK is written to `app/build/outputs/apk/debug/`. Unit tests run with `./gradlew test`.
 
 ## LICENSE
 

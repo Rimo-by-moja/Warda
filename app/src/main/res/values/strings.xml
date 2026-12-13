@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Warda</string>
+
+    <string name="nav_home">Watch</string>
+    <string name="nav_data">My data</string>
+
+    <string name="home_link_label">Paste a TikTok link</string>
+    <string name="home_open">Open</string>
+    <string name="home_empty">Paste a link, or share a video to Warda from another app.</string>
+    <string name="home_recent">Recently opened</string>
+
+    <string name="error_unsupported">That is not a TikTok video or photo link.</string>
+    <string name="error_network">Could not reach TikTok. Check your connection.</string>
+    <string name="error_unavailable">This post is private, deleted or restricted.</string>
+
+    <string name="video_untitled">Post %1$s</string>
+
+    <string name="player_back">Back</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_mute">Mute</string>
+    <string name="player_unmute">Unmute</string>
+    <string name="player_replay">Replay</string>
+    <string name="player_external">Open outside</string>
+    <string name="player_error_invalid">This post cannot be played. It may be private, deleted or restricted.</string>
+    <string name="player_error_generic">The TikTok player reported a problem.</string>
+    <string name="player_error_unsupported">Update Android System WebView to play videos.</string>
+
+    <string name="data_title">My data</string>
+    <string name="data_local">Warda stores this only on this device and has no server. There is no interest profile yet.</string>
+    <string name="data_tiktok">Playing a video loads TikTok\'s own player, so TikTok receives your IP address, device details and which video you opened.</string>
+    <string name="data_summary">Saved posts: %1$d · Watched: %2$d s</string>
+    <string name="data_entry_stats">Watched %1$d s · %2$d plays</string>
+    <string name="data_hashtags">Hashtags: %1$s</string>
+    <string name="data_delete">Delete</string>
+    <string name="data_delete_all">Delete everything</string>
+    <string name="data_delete_all_confirm">Delete all saved posts, watch history and player data?</string>
+    <string name="data_cancel">Cancel</string>
+</resources>
